@@ -62,9 +62,11 @@ Os testes unitários e de integração acompanham cada módulo. Regressão compl
 | T10.3 | Inspecionar JSON de sucesso/erro, logs, traces, storage do navegador e cabeçalhos de cache usando credenciais sintéticas. | Access e refresh ausentes do JSON, logs, traces, localStorage e sessionStorage. Redação de Cookie, Set-Cookie e Authorization. Respostas de autenticação no-store. A SPA consegue ler a prova CSRF separada. |
 | T26.1 | Em duas abas, disparar chamadas enquanto um refresh está em curso e entregar também um 401 atrasado. Em casos separados, simular resposta perdida, falha de rede, revogação e logout repetido. | Uma renovação single-flight coordenada. A fila libera chamadas elegíveis uma só vez no sucesso ou termina com erro na falha. Nenhuma repetição automática de refresh com resultado incerto, mutação insegura ou loop. Revogação confirmada limpa o estado e redireciona ambas as abas ao login. Logout idempotente funciona sem renovar previamente. |
 
-## Distribuição proposta de T29
+<a id="distribuição-proposta-de-t29"></a>
 
-**Situação em 02/12/2026: execução do destino pendente.** O plano original atribuía T29 também à B00. As classes dos módulos, o Wrapper e a imagem Java só serão criados em B01. A B00.1 submete a correção abaixo a aceite formal. Até esse registro, a obrigação original continua aberta.
+## Distribuição aprovada de T29
+
+Distribuição aprovada pelo solicitante em 02/12/2026. A B00 definiu os critérios. Cada execução nas fases seguintes terá evidência própria.
 
 | Marco | Verificação e evidência esperada |
 |---|---|

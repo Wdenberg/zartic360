@@ -2,24 +2,24 @@
 O status consta em cada tarefa. Dependências devem estar aceitas; não avançar automaticamente. Cada tarefa inclui implementação, documentação, teste e revisão.
 
 ## B00 — Inventário e decisões
-- [ ] Status: BLOQUEADA — B00.1 consolidada em 02/12/2026. Aceite formal pendente.
+- [x] Status: CONCLUÍDA em 02/12/2026.
 - Dependências: —.
 - Escopo: Conferir fontes, executar baseline completo com dependências, resolver BOM e decisões bloqueantes.
 - Entregáveis: código e/ou artefatos versionados do escopo, contratos e evidências.
 - Critério de aceite: Matriz paridade, versões resolvidas, falhas registradas e ADRs aprovados.
-- Testes: T01–T04 executados na v13. Para T29, a B00.1 propõe definir aqui a estratégia, as ferramentas e os critérios e executar pela primeira vez na B01. Reprogramação aguardando aceite.
+- Testes: T01–T04 executados na v13. T29 tem estratégia aceita em B00 e execução distribuída entre B01, B11 e B12.
 - Evidência: 12 das 13 suítes v13 passaram. Falharam a suíte original `report-view.cjs` e o lint. T01–T04, tipos e build legado passaram. T29 do destino depende da fundação Java.
-- Pendências de aceite: ADR-001/002/003/010/014 e reprogramação de T29. D01/D02 têm proposta técnica consolidada. D10 tem metas provisórias para confirmação e validação em B11. A disposição dos 193 originais e as diferenças locais do legado estão registradas. [Inventário](B00_INVENTARIO.md) · [Encerramento e condições de entrada na B01](B00_ENCERRAMENTO.md)
+- Aceite de D01/D02, ADRs, disposição do acervo e reprogramação de T29 registrado pelo solicitante. D10 segue provisória. [Inventário](B00_INVENTARIO.md) · [Encerramento e condições de entrada na B01](B00_ENCERRAMENTO.md)
 - Encerramento: registrar arquivos, comandos, resultado, pendências e reversão.
 
 ## B01 — Fundação Java
-- [ ] Status: PENDENTE
+- [ ] Status: PAUSADA a pedido do solicitante em 02/12/2026. Aceites de entrada registrados. A implementação Java e os testes continuam pendentes. Antes da retomada, conferir a divergência superveniente no legado documentada no [relatório de entrega parcial](B01_RELATORIO_ENTREGA.md).
 - Dependências: B00.
 - Escopo: Maven wrapper, módulos, configuração, Compose PostgreSQL, Flyway, health, CI.
 - Identidade em B01: prever fundação restritiva por padrão e manter os endpoints operacionais privados conforme a SPEC. Login, emissão de tokens, persistência de sessões e migrations de identidade pertencem à B02. [ADR-005](ADR/ADR-005.md)
 - Entregáveis: código e/ou artefatos versionados do escopo, contratos e evidências.
 - Critério de aceite: Build reproduzível, schema vazio, ArchUnit sem ciclos.
-- Testes: T25 e, conforme reprogramação proposta, primeira implementação e execução real de T29 pelo Wrapper, regras Modulith/ArchUnit e imagem Java com UID efetivo não-root. Registrar resultados e digest.
+- Testes: T25 e, conforme reprogramação autorizada, primeira implementação e execução real de T29 pelo Wrapper, regras Modulith/ArchUnit e imagem Java com UID efetivo não-root. Registrar resultados e digest.
 - Encerramento: registrar arquivos, comandos, resultado, pendências e reversão.
 
 ## B02 — Identidade e administração

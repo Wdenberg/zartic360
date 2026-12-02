@@ -11,7 +11,7 @@ Login, refresh, logout e demais mutações exigem CSRF válido do Spring Securit
 
 ## Autorização
 
-Aplicar deny-by-default. Verificar a permissão da ação na matriz de dez chaves, a organização derivada da sessão e o Resource Ownership aplicável ao recurso. Esse vínculo pode ser individual, por atribuição ou pelo acesso organizacional já autorizado. A regra vale nas consultas por ID, listas, downloads, exportações, mutações e jobs. Usar 401 para autenticação inválida ou revogada, 403 para ação sem permissão ou falha de CSRF e 404 para recurso inexistente ou fora do escopo visível. Auditar alterações de acesso sem registrar credenciais ou payloads pessoais.
+Aplicar deny-by-default. Verificar a permissão da ação na matriz de dez chaves, a organização derivada da sessão e o Resource Ownership aplicável ao recurso. Esse vínculo pode ser individual, por atribuição ou pelo acesso organizacional já autorizado. A regra vale nas consultas por ID, listas, downloads, exportações, mutações e jobs. Usar 401 para autenticação inválida, expirada, revogada ou usuário/membro suspenso, 403 para ação sem permissão ou falha de CSRF e 404 para recurso inexistente ou fora do escopo visível. Auditar alterações de acesso sem registrar credenciais ou payloads pessoais.
 
 Preservar as nove abas e a chave adicional `peopleProcesses`, níveis none/view/edit e leitura exclusiva de home/articles. DP exige Processos e DP no nível da operação. Delegados não podem elevar o próprio acesso, exceder seu escopo de delegação ou suspender/remover o proprietário. Primeiro login e cabeçalhos da hospedagem não atribuem propriedade. [Isolamento e RBAC](ADR/ADR-006.md)
 

@@ -18,9 +18,9 @@ Fonte: ZIP original. Caminhos abaixo relativos a projeto/. Revisão declarada em
 |---|---|---|
 | Identidade v13 | `legacy/app/chatgpt-auth.ts` e `legacy/lib/access.ts` usam identidade da hospedagem. `legacy/tests/api.mjs` cobre vínculo, suspensão e autorização da carteira. | T05/T06 distinguem autenticação e permissão no destino. |
 | Permissão e escopo v13 | `legacy/lib/access.ts` mantém dez chaves e proteção do proprietário. `legacy/lib/processes.ts` verifica também a permissão de DP. Clientes, fichas e arquivos dependem do escopo da operação. | T06/T07/T08 verificam permissões atuais, isolamento e Resource Ownership, inclusive no mesmo tenant. |
-| Sessão própria do destino | O ADR-005 propõe JWT de 15 minutos, família em PostgreSQL com limite de 168 horas desde o login, rotação por uso único, revogação e CSRF. O modelo distingue sessão e histórico de refresh. | T05/T09/T10/T26 e seus subcenários são planejados para B02/F01 e regressão B11. O baseline legado mede a v13. |
+| Sessão própria do destino | O ADR-005 define JWT de 15 minutos, família em PostgreSQL com limite de 168 horas desde o login, rotação por uso único, revogação e CSRF. O modelo distingue sessão e histórico de refresh. | T05/T09/T10/T26 e seus subcenários são planejados para B02/F01 e regressão B11. O baseline legado mede a v13. |
 
-Revisão documental de 02/12/2026, pendente de aceite formal. [ADR-005](ADR/ADR-005.md) · [Modelo lógico](MODELO_DE_DADOS.md#sessões-e-histórico-de-refresh) · [Subcenários planejados](TEST_PLAN.md#subcenários-do-adr-005)
+Revisão documental de 02/12/2026, com aceite técnico registrado na [ata da B01](B00_ENCERRAMENTO.md#deliberação-de-entrada-na-b01). [ADR-005](ADR/ADR-005.md) · [Modelo lógico](MODELO_DE_DADOS.md#sessões-e-histórico-de-refresh) · [Subcenários planejados](TEST_PLAN.md#subcenários-do-adr-005)
 
 A conferência documental preservou os 30 IDs originais e relacionou 19 subcenários aos testes-pai. As verificações desta revisão cobrem arquivos, vínculos e consistência da proposta. A execução funcional de autenticação permanece pendente.
 

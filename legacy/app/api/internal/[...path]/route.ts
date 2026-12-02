@@ -4,24 +4,29 @@ import { createAuvoClient,auvoPages,normalizeCustomer,normalizeOperation,operati
 import { sealCredentials,unsealCredentials } from '../../../../lib/secret-vault';
 import { reviewPayload,periodPayload,ReportValidationError } from '../../../../lib/report-review';
 import { resolveAccess,publicAccess,allowed,requirePermission,adminData,saveMember,AccessError } from '../../../../lib/access';
+
 export const dynamic='force-dynamic';
+
 type E={DB:D1Database,AUVO_API_KEY?:string,AUVO_API_TOKEN?:string,INTEGRATION_VAULT_KEY?:string};
+
 const json=(value:any,status=200)=>Response.json(value,{status,headers:{'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'}});
+
 function safeText(value:any,max=250){return typeof value==='string'?value.trim().slice(0,max):'';}
-async function auvoCredentials(e:E,user:string){
- const rows=await e.DB.prepare('SELECT sealed FROM connection_secrets WHERE owner_id = ? AND provider = ?').bind(user,'auvo').all();
- if(rows.results.length){if(!e.INTEGRATION_VAULT_KEY)throw new AuvoError('A configuração segura da conexão está indisponível.',503);return unsealCredentials(e.INTEGRATION_VAULT_KEY,user,String(rows.results[0].sealed));}
- return {apiKey:e.AUVO_API_KEY||'',apiToken:e.AUVO_API_TOKEN||''};
-}
-async function handler(request:Request){
- const subject=request.headers.get('oai-authenticated-user-id');if(!subject)return json({error:'Entre com sua conta ChatGPT para acessar a base real.'},401);
- const e=env as unknown as E;
- if(!e.DB)return json({error:'A base persistente ainda está sendo provisionada.'},503);
- if(request.method!=='GET'){
-  const origin=request.headers.get('origin');if(!origin||origin!==new URL(request.url).origin)return json({error:'Origem da solicitação não permitida.'},403);
-  if(!request.headers.get('content-type')?.includes('application/json'))return json({error:'Formato inválido.'},415);
-  if(Number(request.headers.get('content-length')||0)>2_000_000)return json({error:'Arquivo acima do limite.'},413);
- }
+
+  async function auvoCredentials(e:E,user:string){
+    const rows=await e.DB.prepare('SELECT sealed FROM connection_secrets WHERE owner_id = ? AND provider = ?').bind(user,'auvo').all();
+    if(rows.results.length){if(!e.INTEGRATION_VAULT_KEY)throw new AuvoError('A configuração segura da conexão está indisponível.',503);return unsealCredentials(e.INTEGRATION_VAULT_KEY,user,String(rows.results[0].sealed));}
+    return {apiKey:e.AUVO_API_KEY||'',apiToken:e.AUVO_API_TOKEN||''};
+  }
+  async function handler(request:Request){
+    const subject=request.headers.get('oai-authenticated-user-id');if(!subject)return json({error:'Entre com sua conta ChatGPT para acessar a base real.'},401);
+    const e=env as unknown as E;
+    if(!e.DB)return json({error:'A base persistente ainda está sendo provisionada.'},503);
+    if(request.method!=='GET'){
+      const origin=request.headers.get('origin');if(!origin||origin!==new URL(request.url).origin)return json({error:'Origem da solicitação não permitida.'},403);
+      if(!request.headers.get('content-type')?.includes('application/json'))return json({error:'Formato inválido.'},415);
+      if(Number(request.headers.get('content-length')||0)>2_000_000)return json({error:'Arquivo acima do limite.'},413);
+  }
  const path=new URL(request.url).pathname.replace('/api/internal/','');
  try{
   const access=await resolveAccess(e.DB,request),user=access.ownerId;

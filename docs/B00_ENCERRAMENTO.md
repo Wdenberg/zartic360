@@ -1,6 +1,12 @@
 # B00.1 — Consolidação e encerramento da B00
 
-**02/12/2026 · B00 bloqueada para aceite · B01 pendente.** A proposta técnica de D01 e D02 está pronta para deliberação. D10 tem metas provisórias para validação em B11. A reprogramação de T29 aguarda aceite formal. O baseline oficial continua em **12/13** suítes. [Plano backend](PLANO_BACKEND.md) · [Decisões pendentes](DECISOES_PENDENTES.md)
+**B00 concluída em 02/12/2026.** As seções de sondagem e inspeção abaixo preservam as evidências da B00.1.
+
+## Deliberação de entrada na B01
+
+Em 02/12/2026 o solicitante, no pedido “ZARTIC 360° — B01: Fundação do Backend Java”, §§ 3–6, autorizou D01, D02, ADR-001/002/003/010/014 e a execução inicial de T29 em B01, regressão em B11 e validação final em B12. Concedeu aceite técnico ao ADR-005 após sincronização dos contratos. A documentação registra 401 para suspensão, 403 para CSRF ou permissão insuficiente, 404 por invisibilidade, 503 por indisponibilidade e 204 para logout idempotente com CSRF válido, inclusive com access expirado. As regras de prazos, concorrência e coordenação da SPA constam do ADR, modelo, contrato e plano de testes. D03/D04 continuam abertas nos itens operacionais. D10 é uma baseline provisória até B11. O aceite é do solicitante nesta conversa, sem atribuição a terceiros ou autorização de produção.
+
+Na mesma sessão, o solicitante autorizou usar o inventário e este encerramento como evidência equivalente ao relatório de entrega B00 ausente e confirmou a distribuição oficial dos 193 arquivos. Na revisão de entrada `f5d85de3ca4eb2c534b607bd8e127e6eff3cb91f`, reproduzimos o SHA-256 do inventário com 184 arquivos em `legacy/` e nove em `docs/legacy/`. A SPEC normativa é a da raiz. O pedido também autoriza iniciar exclusivamente B01.
 
 ## Stack e compatibilidade
 
@@ -40,7 +46,7 @@ Os campos `digest` das tags `16-bookworm` e `7-alpine` coincidiram com os das ta
 
 **D10.** Para confirmação por Bruno e infraestrutura: 4 núcleos, 16 GB de RAM, SSD de 256 GB, 100 usuários cadastrados, 30 simultâneos, 5.000 clientes e 500.000 atendimentos. Metas propostas: p95 de consultas simples ≤ 300 ms e de escritas ≤ 500 ms, relatórios consolidados em até 3 segundos, disponibilidade mensal de 99,5%, RPO de 24 horas, RTO de 4 horas, backup diário com retenção por 30 dias. A homologação definitiva cabe à B11 após confirmação dos responsáveis. Esta execução não produziu medições de capacidade, disponibilidade ou recuperação. [Procedimento proposto para B11](INFRA_DEPLOY.md#metas-provisórias-de-d10)
 
-**T29.** B00 produz a estratégia, as ferramentas e os critérios verificáveis. B01 implementa e executa build, regras de arquitetura e verificação do UID efetivo do processo Java na imagem. B11 repete a regressão completa. B12 valida revisão, digest e imagem efetivamente promovida. A distribuição foi registrada como proposta nos dois planos. O teste do destino continua **não executado**. Até a deliberação formal sobre a reprogramação, permanece aberto o critério original da B00. [Plano de testes](TEST_PLAN.md#distribuição-proposta-de-t29) · [Plano backend](PLANO_BACKEND.md)
+**T29.** B00 produz a estratégia, as ferramentas e os critérios verificáveis. B01 implementa e executa build, regras de arquitetura e verificação do UID efetivo do processo Java na imagem. B11 repete a regressão completa. B12 valida revisão, digest e imagem efetivamente promovida. A distribuição foi registrada como proposta nos dois planos. O teste do destino continua **não executado**. A deliberação posterior está registrada na ata acima. [Plano de testes](TEST_PLAN.md#distribuição-proposta-de-t29) · [Plano backend](PLANO_BACKEND.md)
 
 ## Repositório e preservação
 
@@ -82,9 +88,9 @@ Para reproduzir, listar `git ls-tree -r --name-only a104eb3 -- legacy`, retirar 
 - [x] D10 documentada como proposta, com responsáveis indicados e validação em B11.
 - [x] T29 tem ferramentas, critérios, evidências exigidas e etapas de execução propostas.
 - [x] Conteúdo dos 193 originais conferido por hash, incluindo as nove cópias no acervo.
-- [ ] Confirmar a disposição oficial do acervo ou autorizar a conciliação dos nove caminhos caso o requisito seja manter toda a árvore sob `legacy/`.
-- [ ] Registrar o aceite técnico de D01/D02 e dos ADRs 001, 002, 003, 010 e 014, com data, responsável e referência a PR/ata. Para matérias de controle, dados ou produção, observar o mandato de titularidade. [Governança](ADR/ADR-001.md)
-- [ ] Registrar o aceite da reprogramação de T29. D10 continua provisória até a confirmação dos responsáveis e sua validação em B11.
-- [ ] Com os critérios obrigatórios atendidos ou formalmente reprogramados, registrar o aceite da B00. A entrada em B01 ainda requer autorização explícita.
+- [x] Distribuição do acervo confirmada pelo solicitante.
+- [x] Decisões técnicas e ADRs autorizados registrados na ata acima.
+- [x] Reprogramação de T29 aceita. D10 provisória.
+- [x] Critérios de B00 atendidos ou reprogramados pelo solicitante. Entrada em B01 autorizada.
 
 **Arquivos e reversão.** Esta etapa cria este relatório. Revisa os três guias `SPEC_DRIVER_DEVELOPER.md`, `SPACK_DRIVER_DEVELOPER.md` e `TEST_AGENTS.md`, os documentos `B00_INVENTARIO`, `DECISOES_PENDENTES`, `PLANO_BACKEND`, `TEST_PLAN`, `RASTREABILIDADE` e `INFRA_DEPLOY`, e os cinco ADRs indicados. Os demais ADRs e `API_CONTRACTS.md` foram consultados. Para reverter a proposta documental, retirar apenas esses acréscimos e restaurar os trechos correspondentes da revisão anterior. Manter o inventário histórico e as alterações locais do usuário. A reversão não envolve banco, serviço ou implantação.
