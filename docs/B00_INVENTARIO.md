@@ -2,6 +2,8 @@
 
 **02/12/2026 · Bloqueada para aceite · Sem dependências anteriores.** A v13 está disponível. As 13 suítes originais foram executadas com dependências instaladas. Doze passaram e uma falhou. O build do legado passou. As decisões D01, D02 e a parte de D10 prevista para B00 aguardam aceite. [Plano backend](PLANO_BACKEND.md) · [Decisões pendentes](DECISOES_PENDENTES.md)
 
+**Leitura histórica.** As contagens, o estado do Git, as imagens PostgreSQL 18/Redis 8 e as pendências abaixo descrevem a primeira execução da B00. A B00.1 consolidou PostgreSQL 16/Redis 7, D02, as metas provisórias de D10 e a distribuição proposta de T29. O estado atual da árvore e os critérios ainda abertos estão no [encerramento B00.1](B00_ENCERRAMENTO.md).
+
 ## Origem e estrutura
 
 | Local | Evidência desta execução |
