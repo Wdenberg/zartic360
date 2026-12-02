@@ -1,0 +1,6 @@
+# SPACK DRIVER — infraestrutura e integrações
+Complementa SPEC_DRIVER_DEVELOPER.md. Preserva o contrato de provisionamento original em docs/legacy/SPACK_DRIVER_DEVELOPER.md; não exige instalar Spack.
+
+Estrutura destino: infra/recipes/{postgres,redis,rabbitmq}/, infra/compose.yaml, infra/env/.env.example; backend/src/main/resources/db/migration; adaptadores em módulos próprios. Receita declara versão/digest, parâmetros, dependências, rede, volumes, healthcheck, segredos por referência. Aplicar validar → provisionar → verificar → registrar. Reaplicar não apaga dados. DDL via usuário Flyway separado. Testar restore.
+
+Portas: AuvoReader (consulta por organização, recurso, competência, cursor opaco); CredentialVault (selar/abrir por organização); ObjectStore (put/get/delete controlado); SyncJobPublisher (pedido/outbox); ReportCache (get/invalidate). Adaptadores classificam falha, não vazam payload. Contrato detalhado Auvo em docs/INTEGRACAO_AUVO.md. Configurar datasource, Redis, RabbitMQ, AUVO_BASE_URL, AUVO_TIMEOUT_MS, INTEGRATION_VAULT_KEY; runtime apenas. Validar obrigatórios no startup. Não aceitar URL arbitrária do usuário. Redis opcional para leitura reconstruível, broker obrigatório apenas quando fase assíncrona habilitada.
